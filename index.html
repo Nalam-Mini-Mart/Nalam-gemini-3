@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nalam Mini Mart Snack Stall</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom smooth bouncing animations for the offers */
+        @keyframes custom-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .offer-bounce {
+            animation: custom-bounce 2s infinite ease-in-out;
+        }
+        .offer-bounce-delayed {
+            animation: custom-bounce 2.3s infinite ease-in-out;
+            animation-delay: 0.3s;
+        }
+        .offer-bounce-more-delayed {
+            animation: custom-bounce 2.6s infinite ease-in-out;
+            animation-delay: 0.6s;
+        }
+        /* Tab transition styling */
+        .menu-tab-content {
+            display: none;
+        }
+        .menu-tab-content.active {
+            display: grid;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <nav class="sticky top-0 z-50 bg-white shadow-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-orange-600 text-2xl font-black tracking-wide">NALAM</span>
+                    <span class="bg-red-600 text-white text-xs px-2 py-1 rounded font-bold uppercase tracking-wider">Snack Stall</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#offers" class="hover:text-orange-600 transition">Special Offers</a>
+                    <a href="#menu" class="hover:text-orange-600 transition">Our Menu</a>
+                    <a href="#contact" class="hover:text-orange-600 transition">Find Us</a>
+                </div>
+                <button onclick="toggleCart()" class="relative bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-full flex items-center gap-2 transition cursor-pointer shadow-md">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="font-bold">Cart</span>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs w-6 h-6 flex items-center justify-center rounded-full border-2 border-white font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-gradient-to-r from-red-700 to-orange-600 text-white py-16 px-4 text-center overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-md">Nalam Mini Mart Snack Stall</h1>
+            <p class="text-xl md:text-2xl mb-6 text-orange-100 font-medium">Fresh, Hot, and Delicious Snacks Served Straight to You!</p>
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-sm font-semibold mb-8">
+                <i class="far fa-clock"></i> Open Daily: 11:00 AM - 10:00 PM
+            </div>
+            <div>
+                <a href="#menu" class="bg-white text-orange-600 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-orange-50 transition transform hover:scale-105 inline-block">Explore Menu</a>
+            </div>
+        </div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+    </header>
+
+    <section id="offers" class="max-w-7xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8 relative">
+            Today's Exclusive Offers
+            <span class="block w-16 h-1 bg-orange-500 mx-auto mt-2 rounded"></span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="offer-bounce bg-gradient-to-br from-amber-50 to-orange-100 border-2 border-orange-300 rounded-2xl p-6 shadow-md flex items-start gap-4">
+                <div class="bg-orange-600 text-white p-3 rounded-xl shadow-inner">
+                    <i class="fas fa-wine-bottle text-2xl"></i>
+                </div>
+                <div>
+                    <span class="bg-orange-200 text-orange-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Limonata Offer</span>
+                    <h3 class="font-bold text-lg text-gray-900 mt-1">Free Limonata Bottle!</h3>
+                    <p class="text-sm text-gray-600 mt-1">Spend above <span class="font-bold text-orange-600">Rs. 180</span> on snacks and grab a refreshing bottle on us.</p>
+                </div>
+            </div>
+
+            <div class="offer-bounce-delayed bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-300 rounded-2xl p-6 shadow-md flex items-start gap-4">
+                <div class="bg-red-600 text-white p-3 rounded-xl shadow-inner">
+                    <i class="fas fa-glass-water text-2xl"></i>
+                </div>
+                <div>
+                    <span class="bg-red-200 text-red-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Cold Drink Special</span>
+                    <h3 class="font-bold text-lg text-gray-900 mt-1">Free Cold Drink!</h3>
+                    <p class="text-sm text-gray-600 mt-1">Spend above <span class="font-bold text-red-600">Rs. 300</span> and choose a free <span class="font-semibold">Pepsi, Coca-Cola, or Thums Up</span>!</p>
+                </div>
+            </div>
+
+            <div class="offer-bounce-more-delayed bg-gradient-to-br from-emerald-50 to-emerald-100 border-2 border-emerald-300 rounded-2xl p-6 shadow-md flex items-start gap-4">
+                <div class="bg-emerald-600 text-white p-3 rounded-xl shadow-inner">
+                    <i class="fas fa-truck-fast text-2xl"></i>
+                </div>
+                <div>
+                    <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Free Shipping</span>
+                    <h3 class="font-bold text-lg text-gray-900 mt-1">Free Home Delivery!</h3>
+                    <p class="text-sm text-gray-600 mt-1">Enjoy completely zero delivery fees on all snack orders valued above <span class="font-bold text-emerald-600">Rs. 300</span>.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="menu" class="max-w-7xl mx-auto px-4 py-12 bg-white rounded-3xl shadow-sm border border-gray-100 my-6">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-extrabold text-gray-900">Explore Our Menu</h2>
+            <p class="text-gray-500 mt-2">Pick your favorites from our selection of tasty vegetarian and savory non-vegetarian bites</p>
+        </div>
+
+        <div class="flex justify-center mb-10">
+            <div class="bg-gray-100 p-1.5 rounded-full inline-flex shadow-inner">
+                <button onclick="switchTab('veg')" id="tab-btn-veg" class="px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer bg-white text-emerald-700 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block border border-white"></span>
+                    Vegetarian
+                </button>
+                <button onclick="switchTab('non-veg')" id="tab-btn-non-veg" class="px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer text-gray-600 hover:text-gray-900">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block border border-white"></span>
+                    Non-Vegetarian
+                </button>
+            </div>
+        </div>
+
+        <div id="tab-content-veg" class="menu-tab-content active grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative group text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">Veg Burger Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Veg Burger</h3>
+                        <p class="text-sm text-gray-500 mt-1">Crispy, golden vegetable patty topped with fresh lettuce, onions, and loaded creamy mayo sauce.</p>
+                        
+                        <div class="mt-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Select Variant</label>
+                            <div class="flex flex-col gap-2">
+                                <label class="flex items-center justify-between text-sm cursor-pointer font-medium text-gray-700">
+                                    <span class="flex items-center gap-2">
+                                        <input type="radio" name="veg-burger-variant" value="single" checked onchange="updateCardPrice(this, 'veg-burger-price', 80)" class="accent-orange-600">
+                                        Single Patty
+                                    </span>
+                                    <span class="font-bold text-gray-900">Rs. 80</span>
+                                </label>
+                                <label class="flex items-center justify-between text-sm cursor-pointer font-medium text-gray-700">
+                                    <span class="flex items-center gap-2">
+                                        <input type="radio" name="veg-burger-variant" value="double" onchange="updateCardPrice(this, 'veg-burger-price', 120)" class="accent-orange-600">
+                                        Double Patty
+                                    </span>
+                                    <span class="font-bold text-gray-900">Rs. 120</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. <span id="veg-burger-price">80</span></span>
+                    <button onclick="addBurgerToCart('Veg Burger', 'veg-burger-variant')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">French Fries Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Classic French Fries</h3>
+                        <p class="text-sm text-gray-500 mt-1">Perfectly cut golden potatoes fried crisp, seasoned lightly with salt. Crispy outside, fluffy inside.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. 70</span>
+                    <button onclick="addToCart('Classic French Fries', 70)" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">Veg Cheese Sandwich Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Veg Grilled Cheese Sandwich</h3>
+                        <p class="text-sm text-gray-500 mt-1">Fresh garden veggies and layered melted premium mozzarella cheese butter-grilled to perfection.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. 90</span>
+                    <button onclick="addToCart('Veg Grilled Cheese Sandwich', 90)" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="tab-content-non-veg" class="menu-tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">Chicken Burger Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> NON-VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Chicken Burger</h3>
+                        <p class="text-sm text-gray-500 mt-1">Juicy, flavorful chicken breast patty seasoned beautifully, layered with crisp greens and spicy burger sauce.</p>
+                        
+                        <div class="mt-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Select Variant</label>
+                            <div class="flex flex-col gap-2">
+                                <label class="flex items-center justify-between text-sm cursor-pointer font-medium text-gray-700">
+                                    <span class="flex items-center gap-2">
+                                        <input type="radio" name="chicken-burger-variant" value="single" checked onchange="updateCardPrice(this, 'chicken-burger-price', 100)" class="accent-orange-600">
+                                        Single Patty
+                                    </span>
+                                    <span class="font-bold text-gray-900">Rs. 100</span>
+                                </label>
+                                <label class="flex items-center justify-between text-sm cursor-pointer font-medium text-gray-700">
+                                    <span class="flex items-center gap-2">
+                                        <input type="radio" name="chicken-burger-variant" value="double" onchange="updateCardPrice(this, 'chicken-burger-price', 140)" class="accent-orange-600">
+                                        Double Patty
+                                    </span>
+                                    <span class="font-bold text-gray-900">Rs. 140</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. <span id="chicken-burger-price">100</span></span>
+                    <button onclick="addBurgerToCart('Chicken Burger', 'chicken-burger-variant')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">Breaded Chicken Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> NON-VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Breaded Chicken (2 Pieces)</h3>
+                        <p class="text-sm text-gray-500 mt-1">Two generous pieces of hand-breaded crispy, super crunchy chicken strips seasoned deep to perfection inside and outside.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. 120</span>
+                    <button onclick="addToCart('Breaded Chicken (2 Pieces)', 120)" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-gray-100 h-48 flex items-center justify-center relative text-gray-400">
+                        <div class="text-center">
+                            <i class="far fa-image text-3xl mb-2"></i>
+                            <p class="text-xs uppercase font-semibold tracking-wider">Chicken Nuggets Image</p>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> NON-VEG
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-900">Crispy Chicken Nuggets (6 Pcs)</h3>
+                        <p class="text-sm text-gray-500 mt-1">Bite-sized tender pieces of savory chicken golden-fried with a crispy exterior coating. Served hot with dip.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-4">
+                    <span class="text-2xl font-black text-gray-900">Rs. 99</span>
+                    <button onclick="addToCart('Crispy Chicken Nuggets (6 Pcs)', 99)" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm cursor-pointer flex items-center gap-1 text-sm">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-full flex z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+            
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-orange-600 text-white">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <h2 class="text-xl font-bold">Your Order Cart</h2>
+                </div>
+                <button onclick="toggleCart()" class="text-white hover:text-orange-200 text-2xl font-bold p-1 cursor-pointer">&times;</button>
+            </div>
+
+            <div class="p-6 flex-1 overflow-y-auto space-y-4" id="cart-items-container">
+                <p class="text-center text-gray-400 py-12" id="empty-cart-msg">Your cart is empty. Start adding some hot snacks!</p>
+            </div>
+
+            <div class="p-6 bg-gray-50 border-t border-gray-100 space-y-4">
+                
+                <div id="rewards-box" class="space-y-2 hidden">
+                    <div id="reward-limonata" class="hidden text-xs bg-orange-100 border border-orange-200 text-orange-800 p-2 rounded-lg font-bold flex items-center gap-2">
+                        <i class="fas fa-gift text-sm text-orange-600 animate-pulse"></i> 🎉 You unlocked 1 FREE Limonata Bottle!
+                    </div>
+                    <div id="reward-drink" class="hidden text-xs bg-red-100 border border-red-200 text-red-800 p-2 rounded-lg font-bold flex items-center gap-2">
+                        <i class="fas fa-glass-water text-sm text-red-600 animate-pulse"></i> 🎉 You unlocked a FREE Cold Drink (Pepsi/Coke/Thums Up)!
+                    </div>
+                    <div id="reward-delivery" class="hidden text-xs bg-emerald-100 border border-emerald-200 text-emerald-800 p-2 rounded-lg font-bold flex items-center gap-2">
+                        <i class="fas fa-truck text-sm text-emerald-600"></i> 🎉 Order qualifies for FREE Home Delivery!
+                    </div>
+                </div>
+
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between font-medium text-gray-600">
+                        <span>Items Subtotal</span>
+                        <span>Rs. <span id="summary-subtotal">0</span></span>
+                    </div>
+                    <div class="flex justify-between font-medium text-gray-600">
+                        <span>Delivery Fee</span>
+                        <span id="summary-delivery">Rs. 40</span>
+                    </div>
+                    <hr class="border-gray-200 my-2">
+                    <div class="flex justify-between font-black text-lg text-gray-900">
+                        <span>Grand Total</span>
+                        <span>Rs. <span id="summary-total">0</span></span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer transform active:scale-95">
+                    <i class="fab fa-whatsapp text-xl"></i> Complete Order via WhatsApp
+                </button>
+            </div>
+
+        </div>
+    </div>
+    
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity"></div>
+
+    <footer id="contact" class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-4 border-orange-600">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-white text-2xl font-black tracking-wide">NALAM MINI MART</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Bringing you quality shopping alongside our specialized Snack Stall hub. We take immense pride in crafting premium hot snacks using hygienic methods and premium local ingredients.
+                </p>
+                <div class="flex gap-4 text-xl pt-2">
+                    <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-white font-bold text-lg border-b border-gray-800 pb-2">Our Location</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fas fa-location-dot text-orange-500 mt-1"></i>
+                        <span>
+                            <strong>Nalam Mini Mart Snack Stall</strong><br>
+                            Plot No. 16, Bismillah Nagar,<br>
+                            Muthalli Highroad, Near Shanthi Nagar,<br>
+                            Hosur - 635109
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fas fa-phone text-orange-500"></i>
+                        <span>+91 XXXXX XXXXX (Order Support)</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fas fa-envelope text-orange-500"></i>
+                        <span>support@nalamminimart.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-white font-bold text-lg border-b border-gray-800 pb-2">Find Us on Map</h3>
+                <div class="bg-gray-800 rounded-xl h-44 overflow-hidden border border-gray-700 relative flex items-center justify-center text-gray-500">
+                    <div class="text-center p-4">
+                        <i class="fas fa-map-marked-alt text-3xl mb-2 text-gray-600"></i>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Google Map Embed Block</p>
+                        <p class="text-[11px] text-gray-500 mt-1">Replace this container with your map frame source code when deploying</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+            <p>&copy; 2026 Nalam Mini Mart Snack Stall. All Rights Reserved. Created beautifully for local food lovers.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Shopping Cart Data Array Object Model
+        let cart = [];
+
+        // Tab Switching Engine Logic 
+        function switchTab(category) {
+            document.querySelectorAll('.menu-tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-content-' + category).classList.add('active');
+            
+            // Re-render styles onto button elements
+            const vegBtn = document.getElementById('tab-btn-veg');
+            const nonVegBtn = document.getElementById('tab-btn-non-veg');
+            
+            if(category === 'veg') {
+                vegBtn.className = "px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer bg-white text-emerald-700 shadow-sm";
+                nonVegBtn.className = "px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer text-gray-600 hover:text-gray-900";
+            } else {
+                nonVegBtn.className = "px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer bg-white text-red-700 shadow-sm";
+                vegBtn.className = "px-6 py-2.5 rounded-full font-bold text-sm transition flex items-center gap-2 cursor-pointer text-gray-600 hover:text-gray-900";
+            }
+        }
+
+        // Live Dynamic Radio Card UI Pricing Visual Updates
+        function updateCardPrice(radioElement, targetPriceId, calculatedPriceValue) {
+            if(radioElement.checked) {
+                document.getElementById(targetPriceId).innerText = calculatedPriceValue;
+            }
+        }
+
+        // Drawer Slider Panel View Toggle Handlers
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            drawer.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Core Array Add Functionality for Uniform Items
+        function addToCart(itemName, basePrice) {
+            const existingItem = cart.find(item => item.name === itemName);
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name: itemName, price: basePrice, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        // Special Contextual Parsing Logic for Variable Patty Size Burgers
+        function addBurgerToCart(burgerBaseTitle, radioGroupName) {
+            const checkedRadio = document.querySelector(`input[name="${radioGroupName}"]:checked`);
+            const selectedVariant = checkedRadio.value; // 'single' or 'double'
+            
+            let price = 0;
+            let fullItemName = "";
+
+            if(burgerBaseTitle === 'Veg Burger') {
+                price = selectedVariant === 'single' ? 80 : 120;
+                fullItemName = `Veg Burger (${selectedVariant === 'single' ? 'Single Patty' : 'Double Patty'})`;
+            } else if(burgerBaseTitle === 'Chicken Burger') {
+                price = selectedVariant === 'single' ? 100 : 140;
+                fullItemName = `Chicken Burger (${selectedVariant === 'single' ? 'Single Patty' : 'Double Patty'})`;
+            }
+
+            const existingItem = cart.find(item => item.name === fullItemName);
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name: fullItemName, price: price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        // Mutators for Adjusting Cart Item Counts Inline inside Drawer UI
+        function changeQty(itemName, amount) {
+            const targetItem = cart.find(item => item.name === itemName);
+            if(targetItem) {
+                targetItem.qty += amount;
+                if(targetItem.qty <= 0) {
+                    cart = cart.filter(item => item.name !== itemName);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Main DOM Syncing Core Update Method
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const countBadge = document.getElementById('cart-count');
+            
+            // Total Calculators elements references
+            const subtotalText = document.getElementById('summary-subtotal');
+            const deliveryText = document.getElementById('summary-delivery');
+            const grandTotalText = document.getElementById('summary-total');
+            
+            // Perks alert UI DOM handles
+            const rewardsBox = document.getElementById('rewards-box');
+            const rewardLimonata = document.getElementById('reward-limonata');
+            const rewardDrink = document.getElementById('reward-drink');
+            const rewardDelivery = document.getElementById('reward-delivery');
+
+            // Total counters reset loops
+            let totalQty = 0;
+            let subtotal = 0;
+
+            // Purge dynamic container list entries
+            const listItems = itemsContainer.querySelectorAll('.cart-item-row');
+            listItems.forEach(el => el.remove());
+
+            if(cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                rewardsBox.classList.add('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+                rewardsBox.classList.remove('hidden');
+
+                // Re-populate inner lists contents via array mapping iteration
+                cart.forEach(item => {
+                    totalQty += item.qty;
+                    subtotal += (item.price * item.qty);
+
+                    const row = document.createElement('div');
+                    row.className = "cart-item-row flex items-center justify-between border-b border-gray-100 pb-3 mt-2";
+                    row.innerHTML = `
+                        <div class="flex-1 pr-2">
+                            <h4 class="font-bold text-sm text-gray-900">${item.name}</h4>
+                            <p class="text-xs text-orange-600 font-bold mt-0.5">Rs. ${item.price}</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-gray-100 rounded-lg px-2 py-1">
+                            <button onclick="changeQty('${item.name}', -1)" class="text-gray-500 font-bold hover:text-orange-600 px-1 cursor-pointer text-sm">-</button>
+                            <span class="text-xs font-bold text-gray-800 min-w-[12px] text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.name}', 1)" class="text-gray-500 font-bold hover:text-orange-600 px-1 cursor-pointer text-sm">+</button>
+                        </div>
+                    `;
+                    itemsContainer.appendChild(row);
+                });
+            }
+
+            // Sync structural Badge metrics count text contents
+            countBadge.innerText = totalQty;
+            subtotalText.innerText = subtotal;
+
+            // Conditional Pricing Reward Tiers Logic Rules Evaluations
+            let shippingFee = subtotal > 0 ? 40 : 0;
+            
+            // Limonata checking rules logic tier >= 180
+            if(subtotal >= 180) {
+                rewardLimonata.classList.remove('hidden');
+            } else {
+                rewardLimonata.classList.add('hidden');
+            }
+
+            // High tier checks triggers >= 300 for absolute free cold soft drink bottle and free tracking drops delivery fees
+            if(subtotal >= 300) {
+                rewardDrink.classList.remove('hidden');
+                rewardDelivery.classList.remove('hidden');
+                shippingFee = 0; // Nullify fees
+                deliveryText.innerHTML = `<span class="line-through text-gray-400 mr-1.5">Rs. 40</span> <span class="text-emerald-600 font-bold">FREE</span>`;
+            } else {
+                rewardDrink.classList.add('hidden');
+                rewardDelivery.classList.add('hidden');
+                deliveryText.innerText = subtotal > 0 ? "Rs. 40" : "Rs. 0";
+            }
+
+            // Absolute mathematical calculation assignments metrics 
+            grandTotalText.innerText = subtotal + shippingFee;
+        }
+
+        // Compile Message String Array mapping structure output for checkout WhatsApp strings routing API endpoints
+        function checkoutViaWhatsApp() {
+            if(cart.length === 0) {
+                alert("Your cart is currently completely empty! Please select some meals before attempting checkout.");
+                return;
+            }
+
+            let subtotal = 0;
+            let msg = `*🍔 NEW SNACK STALL ORDER - NALAM MINI MART * \n`;
+            msg += `-------------------------------------------\n\n`;
+            
+            cart.forEach((item, index) => {
+                const itemCost = item.price * item.qty;
+                subtotal += itemCost;
+                msg += `${index + 1}. *${item.name}* \n    Qty: ${item.qty}  |  Price: Rs. ${itemCost}\n`;
+            });
+
+            msg += `\n-------------------------------------------\n`;
+            msg += `*Items Total:* Rs. ${subtotal}\n`;
+
+            // Free items assertions strings checks parameters rules assignments
+            if(subtotal >= 180 && subtotal < 300) {
+                msg += `🎁 *Unlocked Perk:* 1 Free Limonata Bottle\n`;
+            } else if(subtotal >= 300) {
+                msg += `🎁 *Unlocked Perk:* 1 Free Cold Drink (Coke/Pepsi/ThumsUp)\n`;
+                msg += `🚚 *Delivery Benefit:* Free Home Delivery Granted\n`;
+            }
+
+            let finalPrice = subtotal >= 300 ? subtotal : (subtotal + 40);
+            if(subtotal < 300) {
+                msg += `🚚 *Delivery Charges:* Rs. 40\n`;
+            }
+            
+            msg += `💰 *Grand Payable Total:* *Rs. ${finalPrice}*\n\n`;
+            msg += `-------------------------------------------\n`;
+            msg += `Please reply back to confirm this order and provide your flat/house street address location! Thank you!`;
+
+            // Clean encoding protocols execution
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=919000000000&text=${encodeURIComponent(msg)}`;
+            
+            // Redirect window natively 
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
